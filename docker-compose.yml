@@ -9,6 +9,13 @@ services:
 
   backend:
     build: ./backend
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       DB_HOST: db
       DB_NAME: ${POSTGRES_DB}

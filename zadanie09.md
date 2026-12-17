@@ -110,3 +110,5 @@ backend-1  | 127.0.0.1 - - [17/Dec/2026 08:25:59] "GET /health HTTP/1.1" 200 -
 backend-1  | check: hash=bc454... cache=niedostępny
 backend-1  | 172.19.0.9 - - [17/Dec/2026 08:25:59] "POST /check HTTP/1.1" 200 -
 ```
+
+Backend nadal odpowiadał false, ponieważ wynik wcześniejszego zapytania został zapisany w cache Redisa i przez czas trwania TTL aplikacja zwracała go bez ponownego sprawdzania bazy. Można to naprawić na dwa sposoby: skrócić czas życia (TTL) wpisów w cache albo usuwać (unieważniać) konkretny klucz z Redisa od razu przy dodawaniu lub aktualizacji skrótu w bazie. Gdyby w funkcji find_cached nie było bloku except redis.RedisError, zatrzymanie Redisa wywołałoby nieobsłużony wyjątek i błąd serwera (HTTP 500) zamiast pobrania poprawnego wyniku bezpośrednio z bazy.
